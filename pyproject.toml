@@ -3,7 +3,7 @@ requires = ["setuptools>=82", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.corio.metadata]
-version = "0.4.6"
+version = "0.4.7-alpha.0"
 port = 6
 base = "python"
 description = "Home Assistant Control Objects"
@@ -33,12 +33,18 @@ namespaces = false
 [tool.setuptools.package-data]
 haco = ["pyproject.package.toml", "**/assets/**"]
 
+[tool.uv]
+prerelease = "if-necessary"
+
 [tool.uv.sources.corio]
 path = "../corio"
 editable = true
 
 [tool.uv.config-settings-package.corio]
 editable_mode = "compat"
+
+[tool.uv.prerelease-package]
+corio = "if-necessary"
 
 [tool.tox]
 requires = ["tox>=4.22", "tox-uv>=1"]
@@ -53,7 +59,7 @@ skip_install = true
 
 [tool.tox.env.prod]
 description = "Run haco tests."
-deps = ["corio[test]~=2.21.5"]
+deps = ["corio[test]~=2.21.6"]
 commands = [["python", "-m", "pytest", "-q", "{posargs:haco/tests}"]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
@@ -62,20 +68,20 @@ asyncio_default_fixture_loop_scope = "function"
 
 [project]
 name = "haco"
-version = "0.4.6"
+version = "0.4.7-alpha.0"
 description = "Home Assistant Control Objects"
 readme = "README.md"
 license = "Apache-2.0"
 keywords = ["homeassistant", "controls", "python", "tasmota"]
-dependencies = ["corio[api,caching,debug,mqtt,sets,yaml]~=2.21.5", "psutil"]
+dependencies = ["corio[api,caching,debug,mqtt,sets,yaml]~=2.21.6", "psutil"]
 
 [[project.authors]]
 name = "Frontmatter AI"
 email = "innovative.fowler@mask.pro.fmtr.dev"
 
 [project.optional-dependencies]
-dev = ["corio[infra]~=2.21.5"]
-test = ["corio[test]~=2.21.5"]
+dev = ["corio[infra]~=2.21.6"]
+test = ["corio[test]~=2.21.6"]
 
 [project.urls]
 Homepage = "https://github.com/fmtr/haco"
@@ -83,4 +89,4 @@ Homepage = "https://github.com/fmtr/haco"
 [project.scripts]
 
 [dependency-groups]
-dev = ["corio[infra]~=2.21.5"]
+dev = ["corio[infra]~=2.21.6"]
