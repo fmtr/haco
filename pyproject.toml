@@ -3,7 +3,7 @@ requires = ["setuptools>=82", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.corio.metadata]
-version = "0.4.7-alpha.0"
+version = "0.4.7"
 port = 6
 base = "python"
 description = "Home Assistant Control Objects"
@@ -33,18 +33,12 @@ namespaces = false
 [tool.setuptools.package-data]
 haco = ["pyproject.package.toml", "**/assets/**"]
 
-[tool.uv]
-prerelease = "if-necessary"
-
 [tool.uv.sources.corio]
 path = "../corio"
 editable = true
 
 [tool.uv.config-settings-package.corio]
 editable_mode = "compat"
-
-[tool.uv.prerelease-package]
-corio = "if-necessary"
 
 [tool.tox]
 requires = ["tox>=4.22", "tox-uv>=1"]
@@ -68,7 +62,7 @@ asyncio_default_fixture_loop_scope = "function"
 
 [project]
 name = "haco"
-version = "0.4.7-alpha.0"
+version = "0.4.7"
 description = "Home Assistant Control Objects"
 readme = "README.md"
 license = "Apache-2.0"
