@@ -1,6 +1,8 @@
 import asyncio
 import logging
 
+from logfire import LogfireLoggingHandler
+
 from haco.button import Button
 from haco.client import ClientHaco
 from haco.climate import Climate
@@ -9,7 +11,7 @@ from haco.obs import logger
 from haco.select import Select
 from haco.switch import Switch
 
-handler = logger.LogfireLoggingHandler()
+handler = LogfireLoggingHandler(logfire_instance=logger)
 logging.basicConfig(handlers=[handler], level=logging.DEBUG)
 
 async def main():
