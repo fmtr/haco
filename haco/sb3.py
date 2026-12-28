@@ -14,7 +14,13 @@ from haco.switch import Switch
 handler = LogfireLoggingHandler(logfire_instance=logger)
 logging.basicConfig(handlers=[handler], level=logging.DEBUG)
 
-async def main():
+async def main() -> None:
+    """
+
+    Run the haco development device against MQTT.
+
+    """
+
     climate_a = Climate(name="Dev Climate A", fan_modes=['a', 'b', 'c'])
     climate_b = Climate(name="Dev Climate B", fan_modes=['a', 'b', 'c'])
 

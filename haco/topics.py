@@ -12,13 +12,15 @@ from haco.obs import logger
 from haco.utils import get_prefix
 
 if TYPE_CHECKING:
+    import aiomqtt
+
     from haco.capabilities import Capability
 
 
 class AnnounceTopic(Base):
     """
 
-    Base class for MQTT topics used for discovery and communication.
+    MQTT topic used for discovery and communication.
 
     """
     IO: ClassVar[str | None] = None
@@ -34,12 +36,11 @@ class AnnounceTopic(Base):
 
     control_method: Callable | None = Field(default=None, exclude=True, repr=False)
 
-    def __init__(self, **kwargs):
+    def __init__(self, **kwargs) -> None:
         from haco.capabilities import Capability
-        Capability == Capability
         super().__init__(**kwargs)
 
-    def set_parent(self, capability: Capability):
+    def set_parent(self, capability: Capability) -> None:
         """
 
         Set the parent capability for the topic and link it to the control's method.
@@ -54,11 +55,23 @@ class AnnounceTopic(Base):
         self.control_method = method
         setattr(self.capability.control, method_name, self.handle)
 
-    def fill(self, mask):
+    def fill(self, mask: str) -> str:
+        """
+
+        Substitute this topic's values into a topic mask.
+
+        """
+
         return mask.format(**self.fills)
 
     @property
-    def fills(self):
+    def fills(self) -> dict[str, str]:
+        """
+
+        Values available to topic masks.
+
+        """
+
         return dict(
             path=str(self.capability.control.topic),
             capability=self.capability.name or 'default',
@@ -66,11 +79,23 @@ class AnnounceTopic(Base):
         )
 
     @cached_property
-    def topic_key(self):
+    def topic_key(self) -> str:
+        """
+
+        Discovery payload key for this topic.
+
+        """
+
         return self.fill(self.key)
 
     @cached_property
-    def topic(self):
+    def topic(self) -> str:
+        """
+
+        Resolved MQTT topic this topic publishes or subscribes to.
+
+        """
+
         return self.fill(self.value)
 
     def get_announce(self) -> dict:
@@ -82,14 +107,26 @@ class AnnounceTopic(Base):
         return {self.topic_key: self.topic}
 
     @property
-    def callback_name(self):
+    def callback_name(self) -> str:
+        """
+
+        Control method name this topic is wired to.
+
+        """
+
         if not self.capability.name:
             return self.IO
 
         return f'{self.capability.name}_{self.IO}'
 
     @property
-    def callback_class_method_name(self):
+    def callback_class_method_name(self) -> str:
+        """
+
+        Qualified control method name, used in diagnostics.
+
+        """
+
         return f'{self.capability.control.__class__.__name__}.{self.callback_name}'
 
     def get_subscriptions(self) -> dict:
@@ -101,10 +138,22 @@ class AnnounceTopic(Base):
         return {}
 
     @cached_property
-    def capability(self):
+    def capability(self) -> Capability:
+        """
+
+        Capability this topic belongs to.
+
+        """
+
         return self.parent
 
-    async def handle(self, value):
+    async def handle(self, value: object) -> None:
+        """
+
+        Process a message on this topic.
+
+        """
+
         raise NotImplementedError()
 
 
@@ -124,7 +173,7 @@ class AnnounceTopicState(AnnounceTopic):
         """
         return {}
 
-    async def handle(self, value=None):
+    async def handle(self, value: object | None = None) -> str | None:
         """
 
         Handle state reporting. Calls the linked control method and publishes the result.
@@ -163,10 +212,16 @@ class AnnounceTopicCommand(AnnounceTopic):
     IO: ClassVar[str] = 'command'
 
     @property
-    def state(self):
+    def state(self) -> AnnounceTopicState:
+        """
+
+        State topic paired with this command topic.
+
+        """
+
         return self.capability.state
 
-    async def handle(self, message):
+    async def handle(self, message: aiomqtt.Message) -> None:
         """
 
         Handle incoming command messages. Decodes, converts, calls the linked control method, and updates state.
@@ -177,7 +232,6 @@ class AnnounceTopicCommand(AnnounceTopic):
         value = self.capability.converters.command(value)
 
         logger.info(f'{get_prefix(self.IO)}: {value} {Constants.ARROW_LEFT} {self.topic}')
-
 
         if not self.control_method:
             logger.error(f'Incomplete base class: {self.callback_class_method_name}')

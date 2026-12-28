@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from functools import cached_property
 from pathlib import Path
-from typing import List, TYPE_CHECKING
+from typing import TYPE_CHECKING
 
 from pydantic import Field
 
@@ -27,17 +27,16 @@ class Device(Base):
 
     identifiers: list[str] | None = None
 
-    controls: List[Control] = Field(default_factory=list, exclude=True, repr=False)
+    controls: list[Control] = Field(default_factory=list, exclude=True, repr=False)
 
     parent: ClientHaco | None = Field(default=None, exclude=True, repr=False)
     subscriptions: dict | None = Field(default=None, exclude=True, repr=False)
 
-    def __init__(self, **kwargs):
+    def __init__(self, **kwargs) -> None:
         from haco.client import ClientHaco
-        ClientHaco == ClientHaco
         super().__init__(**kwargs)
 
-    def set_parent(self, client: ClientHaco):
+    def set_parent(self, client: ClientHaco) -> None:
         """
 
         Set the parent client for the device and its controls.
@@ -69,7 +68,7 @@ class Device(Base):
         """
         return sanitize_name(self.name)
 
-    async def announce(self):
+    async def announce(self) -> None:
         """
 
         Announce all controls of the device to Home Assistant.
@@ -78,7 +77,7 @@ class Device(Base):
         for control in self.controls:
             await control.announce()
 
-    async def initialise(self):
+    async def initialise(self) -> None:
         """
 
         Initialise all controls of the device.
@@ -86,7 +85,6 @@ class Device(Base):
         """
         for control in self.controls:
             await control.initialise()
-
 
     @property
     def client(self) -> ClientHaco:
@@ -108,10 +106,3 @@ class Device(Base):
             data |= control.subscriptions
 
         return data
-
-
-if __name__ == "__main__":
-    control = Control(name="test", platform="test")
-    device = Device(name="test", parent=None, controls=[control])
-    data = device.model_dump()
-    print(device.topic)

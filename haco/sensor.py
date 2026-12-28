@@ -1,5 +1,5 @@
 from enum import StrEnum
-from typing import Any, ClassVar
+from typing import ClassVar
 
 from haco.capabilities import Capability
 from haco.control import Control
@@ -80,15 +80,16 @@ class Sensor(Control):
     unit_of_measurement: Uom | None = None
     device_class: DeviceClass | None = None
 
-    def command(self, value: Any):
+    def command(self, value: object) -> None:
         """
 
         Sensors do not support commands.
 
         """
+
         raise NotImplementedError()
 
-    def state(self, value: Any) -> Any:
+    def state(self, value: object) -> str | float | None:
         """
 
         Return the current state of the sensor.

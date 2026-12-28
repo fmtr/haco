@@ -1,5 +1,5 @@
 import string
-from typing import Callable
+from collections.abc import Callable
 
 from corio import jsn
 from corio.datatype import to_bool
@@ -46,8 +46,9 @@ class Converters:
     Base class for message converters.
 
     """
-    command: Callable = None
-    state: Callable = None
+
+    command: Callable | None = None
+    state: Callable | None = None
 
 
 class ConvertersBool(Converters):

@@ -18,13 +18,10 @@ class Base(dm.Base):
 
     def model_dump(self, *args, **kwargs) -> dict[str, Any]:
         """
-        Dump this model for Home Assistant discovery payloads.
 
-        Behavior differences from vanilla Pydantic:
-        - Defaults to `exclude_none=True`.
-        - Merges class-level `DATA` into the dumped mapping.
-        - Excludes runtime extra attributes (used for dynamic callbacks) so they
-          do not leak into announce payloads.
+        Dump this model for a Home Assistant discovery payload, merging class DATA and
+        dropping runtime extra attributes.
+
         """
         kwargs.setdefault("exclude_none", True)
         exclude = kwargs.pop("exclude", None)
@@ -36,4 +33,5 @@ class Base(dm.Base):
             exclude |= extra_keys
         else:
             exclude = set(exclude) | extra_keys
+        # TODO: Confirm whether exclude should also apply to class-level discovery DATA.
         return self.DATA | super().model_dump(*args, exclude=exclude, **kwargs)

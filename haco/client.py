@@ -6,8 +6,9 @@ from corio import mqtt
 
 from haco import constants
 from haco.constants import SUBSCRIBE
+from haco.device import Device
 from haco.obs import logger
-from haco.utils import get_prefix
+from haco.utils import get_prefix, RECONNECT_DELAY_SEC
 
 
 class ClientHaco(mqtt.Client):
@@ -19,7 +20,7 @@ class ClientHaco(mqtt.Client):
     ONLINE = 'online'
     OFFLINE = 'offline'
 
-    def __init__(self, *args, device=None, will=None, identifier=None, **kwargs):
+    def __init__(self, *args, device: Device, will: mqtt.Will | None = None, identifier: str | None = None, **kwargs) -> None:
         self.will = will or mqtt.Will(topic=str(constants.TOPIC_AVAIL), payload=self.OFFLINE, retain=True, qos=1, )
         identifier = identifier or constants.CLIENT_ID
         self.device = device
@@ -35,7 +36,7 @@ class ClientHaco(mqtt.Client):
         """
         return constants.TOPIC_CLIENT
 
-    async def handle(self):
+    async def handle(self) -> None:
         """
 
         Handle incoming MQTT messages by delegating them to the device's controls.
@@ -50,9 +51,7 @@ class ClientHaco(mqtt.Client):
             topic_command = self.device.subscriptions[message.topic.value]
             await topic_command.handle(message)
 
-
-
-    async def start(self):
+    async def start(self) -> None:
         """
 
         Start the MQTT client and handle reconnection.
@@ -65,6 +64,6 @@ class ClientHaco(mqtt.Client):
                     await self.publish(self.will.topic, self.ONLINE, retain=True)
                     await self.handle()
 
-            except aiomqtt.MqttError as e:
-                logger.info(f"MQTT disconnected: {e}; retrying in 5s")
-                await asyncio.sleep(5)
+            except aiomqtt.MqttError as error:
+                logger.info(f'MQTT disconnected: {error}; retrying in {RECONNECT_DELAY_SEC}s')
+                await asyncio.sleep(RECONNECT_DELAY_SEC)

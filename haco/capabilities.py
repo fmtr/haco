@@ -7,7 +7,7 @@ from pydantic import Field
 from corio.iterator import strip_none
 
 from haco.base import Base
-from haco.topics import AnnounceTopicState, AnnounceTopicCommand
+from haco.topics import AnnounceTopic, AnnounceTopicCommand, AnnounceTopicState
 from haco.utils import Converters
 
 if TYPE_CHECKING:
@@ -31,12 +31,11 @@ class Capability(Base):
     parent: Control | None = Field(default=None, exclude=True, repr=False)
     announce: ClassVar[None] = None
 
-    def __init__(self, **kwargs):
+    def __init__(self, **kwargs) -> None:
         from haco.control import Control
-        Control == Control
         super().__init__(**kwargs)
 
-    def set_parent(self, control: Control):
+    def set_parent(self, control: Control) -> None:
         """
 
         Set the parent control for the capability and its topics.
@@ -71,7 +70,7 @@ class Capability(Base):
         return data
 
     @property
-    def topics(self) -> list:
+    def topics(self) -> list[AnnounceTopic]:
         """
 
         The state and command topics for the capability.

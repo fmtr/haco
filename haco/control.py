@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeVar, Generic, Type, ClassVar
+from typing import TYPE_CHECKING, ClassVar, Generic, TypeVar
 
 from pydantic import Field
 
@@ -26,7 +26,7 @@ class Control(Base, Generic[DeviceT]):
     Base class for Home Assistant controls.
 
     """
-    converters: ClassVar[Type[Converters]] = ConvertersBool
+    converters: ClassVar[type[Converters]] = ConvertersBool
 
     name: str
     icon: str | None = None
@@ -37,7 +37,7 @@ class Control(Base, Generic[DeviceT]):
 
     subscriptions: dict | None = Field(default=None, exclude=True, repr=False)
 
-    def model_post_init(self, __context):
+    def model_post_init(self, __context) -> None:
         self.capabilities = self.get_capabilities()
 
         if not self.icon:
@@ -46,7 +46,7 @@ class Control(Base, Generic[DeviceT]):
         if not self.icon.startswith(PREFIX_MDI):
             self.icon = f"{PREFIX_MDI}{self.icon}"
 
-    def set_parent(self, device: DeviceT):
+    def set_parent(self, device: DeviceT) -> None:
         """
 
         Set the parent device for the control and its capabilities.
@@ -94,6 +94,12 @@ class Control(Base, Generic[DeviceT]):
         ]
 
     def get_unique_id(self) -> str:
+        """
+
+        Stable MQTT discovery identifier for this control.
+
+        """
+
         return f"{self.device.name_san}-{self.name_san}"
 
     @property
@@ -145,7 +151,7 @@ class Control(Base, Generic[DeviceT]):
 
         return data
 
-    async def initialise(self):
+    async def initialise(self) -> None:
         """
 
         Initialise the control by announcing it and setting its initial state.
@@ -157,7 +163,7 @@ class Control(Base, Generic[DeviceT]):
                 continue
             await capability.state.handle(value=None)
 
-    async def announce(self):
+    async def announce(self) -> None:
         """
 
         Announce the control to Home Assistant via MQTT discovery.
@@ -170,9 +176,3 @@ class Control(Base, Generic[DeviceT]):
         logger.info(f'{get_prefix(ANNOUNCE)}: {data} {Constants.ARROW_RIGHT} {topic}')
 
         await self.device.client.publish(topic, data_json, retain=True)
-
-
-
-if __name__ == "__main__":
-    control = Control(name="test", platform="test")
-    control
