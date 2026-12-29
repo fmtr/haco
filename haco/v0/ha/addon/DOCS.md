@@ -1,1 +1,0 @@
-For general documentation, see **[the project wiki](https://fmtr.link/haco/doc)**.
