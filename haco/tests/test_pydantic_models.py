@@ -53,16 +53,33 @@ def test_climate_announce_payload_has_expected_ha_keys(client_stub):
         "unique_id",
         "availability_topic",
         "temperature_unit",
-        "temperature_min",
-        "temperature_max",
-        "mode_command_topic",
-        "mode_state_topic",
+        "min_temp",
+        "max_temp",
+        "min_humidity",
+        "max_humidity",
+        "precision",
+        "current_temperature_topic",
+        "current_humidity_topic",
         "temperature_command_topic",
         "temperature_state_topic",
+        "temperature_low_command_topic",
+        "temperature_low_state_topic",
+        "temperature_high_command_topic",
+        "temperature_high_state_topic",
+        "target_humidity_command_topic",
+        "target_humidity_state_topic",
+        "mode_command_topic",
+        "mode_state_topic",
+        "preset_mode_command_topic",
+        "fan_mode_command_topic",
+        "swing_mode_command_topic",
         "power_command_topic",
-        "power_state_topic",
+        "action_topic",
     }
     assert expected_subset.issubset(set(data))
+    for key in ("power_state_topic", "current_temperature_state_topic", "temperature_min",
+                "action_state_topic", "current_humidity_state_topic"):
+        assert key not in data
     assert not any(key in data for key in {"capabilities", "subscriptions", "parent"})
     assert not any(callable(value) for value in data.values())
 

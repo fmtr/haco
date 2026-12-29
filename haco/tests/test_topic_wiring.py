@@ -85,7 +85,17 @@ def test_stateless_capability_announces_state_key_only() -> None:
     current = next(cap for cap in climate.capabilities if cap.name == 'current_temperature')
     assert current.command is None
     assert current.topics == [current.state]
-    assert current.get_announce() == {'current_temperature_state_topic': current.state.topic}
+    assert current.get_announce() == {'current_temperature_topic': current.state.topic}
+
+
+def test_command_only_capability_announces_command_key_only() -> None:
+    climate = Climate(name='Cl')
+    wire(climate)
+    power = next(cap for cap in climate.capabilities if cap.name == 'power')
+    assert power.state is None
+    assert power.topics == [power.command]
+    assert power.get_announce() == {'power_command_topic': power.command.topic}
+    assert power.command.get_subscriptions() == {power.command.topic: power.command}
 
 
 def test_set_parent_replaces_control_methods_and_keeps_originals() -> None:
@@ -145,6 +155,107 @@ def test_fan_named_command_dispatch_converts_and_republishes() -> None:
     device.client.publish.assert_awaited_once_with(
         'root/client/dev/fn/percentage/state', '42', retain=True
     )
+
+
+def test_climate_numeric_command_round_trips_through_mqtt_boundary() -> None:
+    seen = []
+    climate = Climate(name='Cl')
+    climate.temperature_command = lambda value: seen.append(value) or value
+    climate.temperature_state = lambda value: value
+    wire(climate)
+    temperature = next(cap for cap in climate.capabilities if cap.name == 'temperature')
+
+    run(temperature.command.handle(message('21.5')))
+
+    assert seen == [21.5]
+    climate.device.client.publish.assert_awaited_once_with(
+        'root/client/dev/cl/temperature/state', '21.5', retain=True
+    )
+
+
+def test_climate_mode_command_round_trips_through_mqtt_boundary() -> None:
+    seen = []
+    climate = Climate(name='Cl')
+    climate.mode_command = lambda value: seen.append(value) or value
+    climate.mode_state = lambda value: value
+    wire(climate)
+    mode = next(cap for cap in climate.capabilities if cap.name == 'mode')
+
+    run(mode.command.handle(message('heat')))
+
+    assert seen == ['heat']
+    climate.device.client.publish.assert_awaited_once_with(
+        'root/client/dev/cl/mode/state', 'heat', retain=True
+    )
+
+
+def test_climate_command_only_power_publishes_nothing() -> None:
+    seen = []
+    climate = Climate(name='Cl')
+    climate.power_command = lambda value: seen.append(value) or value
+    wire(climate)
+    power = next(cap for cap in climate.capabilities if cap.name == 'power')
+
+    run(power.command.handle(message('ON')))
+
+    assert seen == [True]
+    climate.device.client.publish.assert_not_awaited()
+
+
+def test_climate_measured_state_publishes_numeric_payload() -> None:
+    climate = Climate(name='Cl')
+    climate.current_temperature_state = lambda value: 18.25
+    wire(climate)
+    current = next(cap for cap in climate.capabilities if cap.name == 'current_temperature')
+
+    result = run(current.state.handle(None))
+
+    assert result == '18.25'
+    climate.device.client.publish.assert_awaited_once_with(
+        'root/client/dev/cl/current_temperature/state', '18.25', retain=True
+    )
+
+
+@pytest.mark.parametrize('setpoint', ['temperature_low', 'temperature_high'])
+def test_climate_dual_setpoint_command_round_trips_through_mqtt_boundary(setpoint: str) -> None:
+    seen = []
+    climate = Climate(name='Cl')
+    setattr(climate, f'{setpoint}_command', lambda value: seen.append(value) or value)
+    setattr(climate, f'{setpoint}_state', lambda value: value)
+    device = wire(climate)
+    capability = next(cap for cap in climate.capabilities if cap.name == setpoint)
+
+    run(capability.command.handle(message('18.5')))
+
+    assert seen == [18.5]
+    assert capability.command.topic in device.subscriptions
+    climate.device.client.publish.assert_awaited_once_with(
+        f'root/client/dev/cl/{setpoint}/state', '18.5', retain=True
+    )
+
+
+def test_climate_action_state_is_read_only_and_publishes_text() -> None:
+    climate = Climate(name='Cl')
+    climate.action_state = lambda value: 'heating'
+    device = wire(climate)
+    action = next(cap for cap in climate.capabilities if cap.name == 'action')
+
+    result = run(action.state.handle(None))
+
+    assert result == 'heating'
+    assert action.command is None
+    assert action.state.topic not in device.subscriptions
+    climate.device.client.publish.assert_awaited_once_with(
+        'root/client/dev/cl/action/state', 'heating', retain=True
+    )
+
+
+def test_climate_declares_every_wired_control_method() -> None:
+    climate = Climate(name='Cl')
+    wire(climate)
+    for cap in climate.capabilities:
+        for topic in cap.topics:
+            assert topic.control_method is not None, topic.callback_class_method_name
 
 
 def test_fan_oscillation_round_trips_bool_payloads() -> None:

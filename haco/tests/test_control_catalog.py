@@ -20,6 +20,7 @@ from haco.sensor import Sensor
 from haco.switch import Switch
 from haco.text import Text
 from haco.uom import Uom
+from haco.utils import ConvertersBool, ConvertersNumeric, ConvertersString
 
 
 def announce(control, name='Dev'):
@@ -78,12 +79,26 @@ def test_capability_shape_per_control(control, has_state: bool, has_command: boo
         (Fan(name='Fa'), 'percentage_state'),
         (Fan(name='Fa'), 'oscillation_command'),
         (Fan(name='Fa'), 'oscillation_state'),
+        (Climate(name='Cl'), 'current_temperature_state'),
         (Climate(name='Cl'), 'temperature_command'),
+        (Climate(name='Cl'), 'temperature_state'),
+        (Climate(name='Cl'), 'temperature_low_command'),
+        (Climate(name='Cl'), 'temperature_low_state'),
+        (Climate(name='Cl'), 'temperature_high_command'),
+        (Climate(name='Cl'), 'temperature_high_state'),
+        (Climate(name='Cl'), 'current_humidity_state'),
+        (Climate(name='Cl'), 'target_humidity_command'),
+        (Climate(name='Cl'), 'target_humidity_state'),
         (Climate(name='Cl'), 'mode_command'),
+        (Climate(name='Cl'), 'mode_state'),
+        (Climate(name='Cl'), 'preset_mode_command'),
+        (Climate(name='Cl'), 'preset_mode_state'),
         (Climate(name='Cl'), 'fan_mode_command'),
         (Climate(name='Cl'), 'fan_mode_state'),
+        (Climate(name='Cl'), 'swing_mode_command'),
+        (Climate(name='Cl'), 'swing_mode_state'),
+        (Climate(name='Cl'), 'action_state'),
         (Climate(name='Cl'), 'power_command'),
-        (Climate(name='Cl'), 'power_state'),
     ],
 )
 def test_default_control_methods_are_not_implemented(control, method: str) -> None:
@@ -91,12 +106,32 @@ def test_default_control_methods_are_not_implemented(control, method: str) -> No
         getattr(control, method)(None)
 
 
-def test_climate_declares_seven_capabilities() -> None:
+def test_climate_declares_home_assistant_capabilities() -> None:
     names = [cap.name for cap in Climate(name='Cl').get_capabilities()]
     assert names == [
-        'current_temperature', 'temperature', 'current_humidity',
-        'target_humidity', 'mode', 'fan_mode', 'power',
+        'current_temperature', 'temperature', 'temperature_low', 'temperature_high',
+        'current_humidity', 'target_humidity', 'mode', 'preset_mode', 'fan_mode',
+        'swing_mode', 'action', 'power',
     ]
+
+
+def test_climate_capability_shapes_match_home_assistant_topics() -> None:
+    capabilities = Climate(name='Cl').get_capabilities()
+    shapes = {cap.name: (cap.state is not None, cap.command is not None) for cap in capabilities}
+    assert shapes == {
+        'current_temperature': (True, False),
+        'temperature': (True, True),
+        'temperature_low': (True, True),
+        'temperature_high': (True, True),
+        'current_humidity': (True, False),
+        'target_humidity': (True, True),
+        'mode': (True, True),
+        'preset_mode': (True, True),
+        'fan_mode': (True, True),
+        'swing_mode': (True, True),
+        'action': (True, False),
+        'power': (False, True),
+    }
 
 
 def test_binary_sensor_announce_is_state_only_with_device_class() -> None:
@@ -147,6 +182,42 @@ def test_fan_announce_carries_speed_range_and_oscillation_payloads() -> None:
     assert data['payload_oscillation_off'] == 'OFF'
     for key in ('preset_mode_state_topic', 'percentage_command_topic', 'oscillation_state_topic'):
         assert key in data
+
+
+def test_climate_announce_uses_home_assistant_keys() -> None:
+    data = announce(Climate(name='Cl', modes=['heat', 'off'], preset_modes=['boost']))
+    assert data['min_temp'] == 0.0
+    assert data['max_temp'] == 40.0
+    assert data['min_humidity'] == 0.0
+    assert data['max_humidity'] == 100.0
+    assert data['precision'] == 1.0
+    assert data['temperature_unit'] == 'C'
+    assert data['current_temperature_topic'] == 'root/client/dev/cl/current_temperature/state'
+    assert data['current_humidity_topic'] == 'root/client/dev/cl/current_humidity/state'
+    assert data['action_topic'] == 'root/client/dev/cl/action/state'
+    assert data['power_command_topic'] == 'root/client/dev/cl/power/command'
+    assert data['temperature_low_state_topic'] == 'root/client/dev/cl/temperature_low/state'
+    assert data['temperature_low_command_topic'] == 'root/client/dev/cl/temperature_low/command'
+    assert data['temperature_high_state_topic'] == 'root/client/dev/cl/temperature_high/state'
+    assert data['temperature_high_command_topic'] == 'root/client/dev/cl/temperature_high/command'
+    for key in ('current_temperature_state_topic', 'current_humidity_state_topic', 'action_state_topic',
+                'power_state_topic'):
+        assert key not in data
+
+
+def test_climate_capabilities_use_per_capability_converters() -> None:
+    climate = Climate(name='Cl')
+    announce(climate)
+    caps = {cap.name: cap for cap in climate.capabilities}
+    assert caps['current_temperature'].converters is ConvertersNumeric
+    assert caps['temperature'].converters is ConvertersNumeric
+    assert caps['temperature_low'].converters is ConvertersNumeric
+    assert caps['temperature_high'].converters is ConvertersNumeric
+    assert caps['current_humidity'].converters is ConvertersNumeric
+    assert caps['target_humidity'].converters is ConvertersNumeric
+    for name in ('mode', 'preset_mode', 'fan_mode', 'swing_mode', 'action'):
+        assert caps[name].converters is ConvertersString
+    assert caps['power'].converters is ConvertersBool
 
 
 def test_announce_payloads_are_json_serializable() -> None:

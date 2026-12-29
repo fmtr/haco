@@ -126,6 +126,62 @@ A fan with on/off control plus optional speed percentage, preset modes, and osci
     - `percentage_command(self, value: int) -> int` / `percentage_state(self, value: int | None) -> int`: Speed percentage.
     - `oscillation_command(self, value: bool) -> bool` / `oscillation_state(self, value: bool | None) -> bool`: Oscillation.
 
+## Climate
+
+A HVAC control with target and measured temperature, target and measured humidity, and mode selection.
+
+- **Platform**: `climate`
+- **Parameters**: `temperature_unit` (`C` or `F`), `min_temp`, `max_temp`, `min_humidity`, `max_humidity`,
+  `precision` (`0.1`, `0.5` or `1.0`), `modes`, `preset_modes`, `fan_modes`, `swing_modes` (lists of strings)
+- **Overridable Methods**:
+    - `temperature_command(self, value: float) -> float` / `temperature_state(self, value: float | None) -> float`:
+      Target temperature.
+    - `temperature_low_command(self, value: float) -> float` / `temperature_low_state(self, value: float | None) -> float`:
+      Lower target temperature, used when Home Assistant shows separate heating and cooling setpoints.
+    - `temperature_high_command(self, value: float) -> float` / `temperature_high_state(self, value: float | None) -> float`:
+      Upper target temperature.
+    - `current_temperature_state(self, value: float | None) -> float`: Measured temperature, read-only.
+    - `target_humidity_command(self, value: float) -> float` / `target_humidity_state(self, value: float | None) -> float`:
+      Target humidity.
+    - `current_humidity_state(self, value: float | None) -> float`: Measured humidity, read-only.
+    - `mode_command(self, value: str) -> str` / `mode_state(self, value: str | None) -> str`: HVAC mode.
+    - `preset_mode_command(self, value: str) -> str` / `preset_mode_state(self, value: str | None) -> str`: Preset mode.
+    - `fan_mode_command(self, value: str) -> str` / `fan_mode_state(self, value: str | None) -> str`: Fan mode.
+    - `swing_mode_command(self, value: str) -> str` / `swing_mode_state(self, value: str | None) -> str`: Swing mode.
+    - `action_state(self, value: str | None) -> str`: Current HVAC action, read-only.
+    - `power_command(self, value: bool) -> bool`: Power toggle, command only.
+
+!!! note "Topic Keys Match Home Assistant"
+
+    Each capability publishes the discovery key Home Assistant expects: `current_temperature_topic` and
+    `current_humidity_topic` carry measured values, `action_topic` carries the current HVAC action, the dual
+    setpoints use `temperature_low_*_topic` and `temperature_high_*_topic`, and `power_command_topic` has no
+    state counterpart. Read-only capabilities publish state but never subscribe to a command topic.
+
+```python
+from haco.climate import Climate
+
+
+class MyClimate(Climate):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self._target = 21.0
+        self._mode = "heat"
+
+    def temperature_command(self, value: float) -> float:
+        self._target = value
+        return self._target
+
+    def temperature_state(self, value: float | None) -> float:
+        return self._target
+
+    def current_temperature_state(self, value: float | None) -> float:
+        return 19.5
+
+
+climate = MyClimate(name="Living Room", modes=["heat", "off"], precision=0.5)
+```
+
 ## Text
 
 A text input field in Home Assistant.
