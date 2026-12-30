@@ -47,14 +47,14 @@ env_list = ["prod"]
 [tool.tox.env.dev]
 description = "Run haco tests."
 deps = ["-e ../corio[api,caching,debug,mqtt,sets,test,yaml]", "psutil"]
-commands = [["python", "-m", "pytest", "-q", "{posargs:haco/tests}"]]
+commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["haco/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 skip_install = true
 
 [tool.tox.env.prod]
 description = "Run haco tests."
-deps = ["corio[test]~=2.21.6"]
-commands = [["python", "-m", "pytest", "-q", "{posargs:haco/tests}"]]
+deps = ["corio[test]~=2.23.1"]
+commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["haco/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
 [tool.pytest.ini_options]
@@ -67,16 +67,17 @@ description = "Home Assistant Control Objects"
 readme = "README.md"
 license = "Apache-2.0"
 keywords = ["homeassistant", "controls", "python", "tasmota"]
+requires-python = ">=3.12"
 classifiers = ["Development Status :: 4 - Beta", "Environment :: Console", "Intended Audience :: Developers", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Topic :: Home Automation", "Topic :: Software Development :: Libraries :: Python Modules"]
-dependencies = ["corio[api,caching,debug,mqtt,sets,yaml]~=2.21.6", "psutil"]
+dependencies = ["corio[api,caching,debug,mqtt,sets,yaml]~=2.23.1", "psutil"]
 
 [[project.authors]]
 name = "Frontmatter AI"
 email = "innovative.fowler@mask.pro.fmtr.dev"
 
 [project.optional-dependencies]
-dev = ["corio[infra]~=2.21.6"]
-test = ["corio[test]~=2.21.6"]
+dev = ["corio[infra]~=2.23.1"]
+test = ["corio[test]~=2.23.1"]
 
 [project.urls]
 Homepage = "https://github.com/fmtr/haco"
@@ -87,4 +88,4 @@ Issues = "https://github.com/fmtr/haco/issues"
 [project.scripts]
 
 [dependency-groups]
-dev = ["corio[infra]~=2.21.6"]
+dev = ["corio[infra]~=2.23.1"]
