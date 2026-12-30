@@ -2,13 +2,28 @@
 weight: -15
 ---
 
-The `haco.examples` package contains complete, runnable devices built with current controls. They are reference
-material: importing one gives you a fully mapped `Device` without operating any real hardware by default.
+# Amniotic
+
+[Amniotic](https://github.com/fmtr/amniotic) is an ambient sound mixer. It uses `haco` to expose the mixer
+as a single Home Assistant device. For example, you can turn down the birdsong in a mix without changing
+the volume of the waterfall or the speaker.
+
+Follow the **Recording Volume** slider through the application:
+
+1. [device.py](https://github.com/fmtr/amniotic/blob/main/amniotic/device.py) groups the theme selector, recording selector and volume slider on the `Amniotic` device.
+2. [controls.py](https://github.com/fmtr/amniotic/blob/main/amniotic/controls.py) defines `NumberVolume`. Its `command` method saves a slider value of `35` as `0.35` on the selected recording instance. Its `state` method converts the volume back to a percentage for Home Assistant.
+3. [client.py](https://github.com/fmtr/amniotic/blob/main/amniotic/client.py) shows how `ClientAmniotic` starts the `ClientHaco` MQTT connection alongside the audio streaming API.
 
 # Proscenic T21 Air Fryer
 
-`haco.examples.proscenic_t21` ports the legacy v0 configuration for the Proscenic T21 air fryer (flashed with
-Tasmota and a TuyaMCU) to current haco controls. It includes every appliance control from the original:
+The T21 is a niche case: Tasmota already speaks MQTT and talks to the appliance’s Tuya MCU.
+Unlike Amniotic, the Python process runs outside the device and acts as a proxy. It translates Home Assistant
+commands into Tasmota messages and maps Tuya telemetry back to entity states.
+
+This proxy is a stopgap. Native `haco` support for Tasmota Berry is planned so that compatible devices can
+run the controls directly, without a separate Python process.
+
+`haco.examples.proscenic_t21` maps these controls to Tuya datapoints:
 
 | Control | Type | Tuya datapoint |
 | --- | --- | --- |
