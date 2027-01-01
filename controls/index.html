@@ -14,14 +14,14 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../quick-start/">
+        <link rel="next" href="../changelog/0.3.0/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
       
 
@@ -228,6 +228,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Amniotic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href=".." class="md-nav__link">
         
   
@@ -326,6 +380,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#binary-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary Sensor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#switch" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -369,37 +434,43 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#fan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#climate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Climate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../quick-start/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Quick start
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -435,10 +506,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -456,8 +527,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -708,6 +779,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#binary-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary Sensor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#switch" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -751,6 +833,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#fan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#climate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Climate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -773,43 +888,72 @@
 
 <p><code>haco</code> provides several control types that correspond to Home Assistant platforms. Each control typically has a
 <code>state</code> and a <code>command</code> method that you can override to handle communication.</p>
+<div class="admonition note">
+<p class="admonition-title">Import from the Platform Module</p>
+<p>Controls are imported from their platform module, e.g. <code>from haco.button import Button</code>. They are not exported
+from the top-level <code>haco</code> package.</p>
+</div>
 <h1 id="supported-controls">Supported Controls</h1>
 <h2 id="button">Button</h2>
 <p>A button in Home Assistant that can be pressed to trigger an action in your script.</p>
 <ul>
 <li><strong>Platform</strong>: <code>button</code></li>
 <li><strong>Overridable Methods</strong>:<ul>
-<li><code>command(self, value)</code>: Called when the button is pressed in Home Assistant.</li>
+<li><code>command(self, value: None)</code>: Called when the button is pressed in Home Assistant.</li>
 </ul>
 </li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">haco</span><span class="w"> </span><span class="kn">import</span> <span class="n">Button</span>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">haco.button</span><span class="w"> </span><span class="kn">import</span> <span class="n">Button</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyButton</span><span class="p">(</span><span class="n">Button</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="kc">None</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"Button was pressed!"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="binary-sensor">Binary Sensor</h2>
+<p>A read-only sensor that reports an on/off (boolean) state, optionally with a Home Assistant device class such as
+<code>motion</code>, <code>door</code>, or <code>smoke</code>.</p>
+<ul>
+<li><strong>Platform</strong>: <code>binary_sensor</code></li>
+<li><strong>Parameters</strong>: <code>device_class</code> (a <code>haco.binary_sensor.DeviceClass</code> member, optional)</li>
+<li><strong>Overridable Methods</strong>:<ul>
+<li><code>state(self, value: bool | None) -&gt; bool</code>: Should return the current state (<code>True</code> for on, <code>False</code> for off).</li>
+<li><code>command</code> is not supported; binary sensors are read-only.</li>
+</ul>
+</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">haco.binary_sensor</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinarySensor</span><span class="p">,</span> <span class="n">DeviceClass</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyDoorSensor</span><span class="p">(</span><span class="n">BinarySensor</span><span class="p">):</span>
+    <span class="n">device_class</span> <span class="o">=</span> <span class="n">DeviceClass</span><span class="o">.</span><span class="n">DOOR</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_open</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_open</span>
 </code></pre></div>
 <h2 id="switch">Switch</h2>
 <p>A toggle switch that can be turned on or off.</p>
 <ul>
 <li><strong>Platform</strong>: <code>switch</code></li>
 <li><strong>Overridable Methods</strong>:<ul>
-<li><code>state(self, value)</code>: Should return the current state of the switch (<code>True</code> for on, <code>False</code> for off).</li>
-<li><code>command(self, value)</code>: Called when the switch is toggled in Home Assistant.</li>
+<li><code>state(self, value: bool | None) -&gt; bool</code>: Should return the current state of the switch (<code>True</code> for on, <code>False</code> for off).</li>
+<li><code>command(self, value: bool) -&gt; bool</code>: Called when the switch is toggled in Home Assistant.</li>
 </ul>
 </li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">haco</span><span class="w"> </span><span class="kn">import</span> <span class="n">Switch</span>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">haco.switch</span><span class="w"> </span><span class="kn">import</span> <span class="n">Switch</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MySwitch</span><span class="p">(</span><span class="n">Switch</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_on</span> <span class="o">=</span> <span class="kc">False</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_on</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_on</span> <span class="o">=</span> <span class="n">value</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Switch is now </span><span class="si">{</span><span class="s1">'ON'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">_on</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'OFF'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
@@ -822,7 +966,7 @@
 </ul>
 </li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">haco</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sensor</span>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">haco.sensor</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sensor</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MySensor</span><span class="p">(</span><span class="n">Sensor</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
@@ -832,9 +976,10 @@
 <p>A slider or input box for numeric values.</p>
 <ul>
 <li><strong>Platform</strong>: <code>number</code></li>
+<li><strong>Parameters</strong>: <code>min</code>, <code>max</code>, <code>step</code>, <code>mode</code> (<code>slider</code> or <code>box</code>), <code>uom</code> (optional unit of measurement)</li>
 <li><strong>Overridable Methods</strong>:<ul>
-<li><code>state(self, value)</code>: Should return the current numeric value.</li>
-<li><code>command(self, value)</code>: Called when the value is changed in Home Assistant.</li>
+<li><code>state(self, value: float | None) -&gt; float</code>: Should return the current numeric value.</li>
+<li><code>command(self, value: float) -&gt; float</code>: Called when the value is changed in Home Assistant.</li>
 </ul>
 </li>
 </ul>
@@ -844,8 +989,87 @@
 <li><strong>Platform</strong>: <code>select</code></li>
 <li><strong>Parameters</strong>: <code>options</code> (list of strings)</li>
 <li><strong>Overridable Methods</strong>:<ul>
-<li><code>state(self, value)</code>: Should return the currently selected option.</li>
-<li><code>command(self, value)</code>: Called when a new option is selected in Home Assistant.</li>
+<li><code>state(self, value: str | None) -&gt; str</code>: Should return the currently selected option.</li>
+<li><code>command(self, value: str) -&gt; str</code>: Called when a new option is selected in Home Assistant.</li>
+</ul>
+</li>
+</ul>
+<h2 id="fan">Fan</h2>
+<p>A fan with on/off control plus optional speed percentage, preset modes, and oscillation.</p>
+<ul>
+<li><strong>Platform</strong>: <code>fan</code></li>
+<li><strong>Parameters</strong>: <code>speed_range_min</code>, <code>speed_range_max</code>, <code>preset_modes</code> (list of strings)</li>
+<li><strong>Overridable Methods</strong>:<ul>
+<li><code>command(self, value: bool) -&gt; bool</code> / <code>state(self, value: bool | None) -&gt; bool</code>: On/off state.</li>
+<li><code>preset_mode_command(self, value: str) -&gt; str</code> / <code>preset_mode_state(self, value: str | None) -&gt; str</code>: Preset mode.</li>
+<li><code>percentage_command(self, value: int) -&gt; int</code> / <code>percentage_state(self, value: int | None) -&gt; int</code>: Speed percentage.</li>
+<li><code>oscillation_command(self, value: bool) -&gt; bool</code> / <code>oscillation_state(self, value: bool | None) -&gt; bool</code>: Oscillation.</li>
+</ul>
+</li>
+</ul>
+<h2 id="climate">Climate</h2>
+<p>A HVAC control with target and measured temperature, target and measured humidity, and mode selection.</p>
+<ul>
+<li><strong>Platform</strong>: <code>climate</code></li>
+<li><strong>Parameters</strong>: <code>temperature_unit</code> (<code>C</code> or <code>F</code>), <code>min_temp</code>, <code>max_temp</code>, <code>min_humidity</code>, <code>max_humidity</code>,
+  <code>precision</code> (<code>0.1</code>, <code>0.5</code> or <code>1.0</code>), <code>modes</code>, <code>preset_modes</code>, <code>fan_modes</code>, <code>swing_modes</code> (lists of strings)</li>
+<li><strong>Overridable Methods</strong>:<ul>
+<li><code>temperature_command(self, value: float) -&gt; float</code> / <code>temperature_state(self, value: float | None) -&gt; float</code>:
+  Target temperature.</li>
+<li><code>temperature_low_command(self, value: float) -&gt; float</code> / <code>temperature_low_state(self, value: float | None) -&gt; float</code>:
+  Lower target temperature, used when Home Assistant shows separate heating and cooling setpoints.</li>
+<li><code>temperature_high_command(self, value: float) -&gt; float</code> / <code>temperature_high_state(self, value: float | None) -&gt; float</code>:
+  Upper target temperature.</li>
+<li><code>current_temperature_state(self, value: float | None) -&gt; float</code>: Measured temperature, read-only.</li>
+<li><code>target_humidity_command(self, value: float) -&gt; float</code> / <code>target_humidity_state(self, value: float | None) -&gt; float</code>:
+  Target humidity.</li>
+<li><code>current_humidity_state(self, value: float | None) -&gt; float</code>: Measured humidity, read-only.</li>
+<li><code>mode_command(self, value: str) -&gt; str</code> / <code>mode_state(self, value: str | None) -&gt; str</code>: HVAC mode.</li>
+<li><code>preset_mode_command(self, value: str) -&gt; str</code> / <code>preset_mode_state(self, value: str | None) -&gt; str</code>: Preset mode.</li>
+<li><code>fan_mode_command(self, value: str) -&gt; str</code> / <code>fan_mode_state(self, value: str | None) -&gt; str</code>: Fan mode.</li>
+<li><code>swing_mode_command(self, value: str) -&gt; str</code> / <code>swing_mode_state(self, value: str | None) -&gt; str</code>: Swing mode.</li>
+<li><code>action_state(self, value: str | None) -&gt; str</code>: Current HVAC action, read-only.</li>
+<li><code>power_command(self, value: bool) -&gt; bool</code>: Power toggle, command only.</li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Topic Keys Match Home Assistant</p>
+<p>Each capability publishes the discovery key Home Assistant expects: <code>current_temperature_topic</code> and
+<code>current_humidity_topic</code> carry measured values, <code>action_topic</code> carries the current HVAC action, the dual
+setpoints use <code>temperature_low_*_topic</code> and <code>temperature_high_*_topic</code>, and <code>power_command_topic</code> has no
+state counterpart. Read-only capabilities publish state but never subscribe to a command topic.</p>
+</div>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">haco.climate</span><span class="w"> </span><span class="kn">import</span> <span class="n">Climate</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyClimate</span><span class="p">(</span><span class="n">Climate</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="o">=</span> <span class="mf">21.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mode</span> <span class="o">=</span> <span class="s2">"heat"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">temperature_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">temperature_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">current_temperature_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">19.5</span>
+
+
+<span class="n">climate</span> <span class="o">=</span> <span class="n">MyClimate</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"Living Room"</span><span class="p">,</span> <span class="n">modes</span><span class="o">=</span><span class="p">[</span><span class="s2">"heat"</span><span class="p">,</span> <span class="s2">"off"</span><span class="p">],</span> <span class="n">precision</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="text">Text</h2>
+<p>A text input field in Home Assistant.</p>
+<ul>
+<li><strong>Platform</strong>: <code>text</code></li>
+<li><strong>Parameters</strong>: <code>pattern</code> (optional regex validation), <code>min</code> and <code>max</code> (length bounds), <code>mode</code> (<code>text</code> or <code>password</code>)</li>
+<li><strong>Overridable Methods</strong>:<ul>
+<li><code>state(self, value: str | None) -&gt; str</code>: Should return the current text.</li>
+<li><code>command(self, value: str) -&gt; str</code>: Called when new text is entered in Home Assistant.</li>
 </ul>
 </li>
 </ul>
@@ -868,6 +1092,9 @@
 
 
 
+
+  
+  
 
 
 
@@ -911,10 +1138,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "content.code.annotate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "content.code.annotate", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>
