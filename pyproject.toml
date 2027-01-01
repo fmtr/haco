@@ -3,7 +3,7 @@ requires = ["setuptools>=82", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.corio.metadata]
-version = "0.4.9-alpha.0"
+version = "0.4.9"
 port = 6
 base = "python"
 description = "Home Assistant Control Objects"
@@ -33,18 +33,12 @@ namespaces = false
 [tool.setuptools.package-data]
 haco = ["pyproject.package.toml", "**/assets/**"]
 
-[tool.uv]
-prerelease = "if-necessary"
-
 [tool.uv.sources.corio]
 path = "../corio"
 editable = true
 
 [tool.uv.config-settings-package.corio]
 editable_mode = "compat"
-
-[tool.uv.prerelease-package]
-corio = "if-necessary"
 
 [tool.tox]
 requires = ["tox>=4.22", "tox-uv>=1"]
@@ -59,7 +53,7 @@ skip_install = true
 
 [tool.tox.env.prod]
 description = "Run haco tests."
-deps = ["corio[test]~=2.23.5"]
+deps = ["corio[test]~=2.23.6"]
 commands = [["python", "-m", "pytest", "-q", {replace = "posargs", default = ["haco/tests"], extend = true}]]
 install_command = ["uv", "pip", "install", "--refresh-package", "corio", "{opts}", "{packages}"]
 
@@ -68,22 +62,22 @@ asyncio_default_fixture_loop_scope = "function"
 
 [project]
 name = "haco"
-version = "0.4.9-alpha.0"
+version = "0.4.9"
 description = "Home Assistant Control Objects"
 readme = "README.md"
 license = "Apache-2.0"
 keywords = ["homeassistant", "controls", "python", "tasmota"]
 requires-python = ">=3.12"
 classifiers = ["Development Status :: 4 - Beta", "Environment :: Console", "Intended Audience :: Developers", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14", "Topic :: Home Automation", "Topic :: Software Development :: Libraries :: Python Modules"]
-dependencies = ["corio[api,caching,debug,mqtt,sets,yaml]~=2.23.5", "psutil"]
+dependencies = ["corio[api,caching,debug,mqtt,sets,yaml]~=2.23.6", "psutil"]
 
 [[project.authors]]
 name = "Frontmatter AI"
 email = "innovative.fowler@mask.pro.fmtr.dev"
 
 [project.optional-dependencies]
-dev = ["corio[infra]~=2.23.5"]
-test = ["corio[test]~=2.23.5"]
+dev = ["corio[infra]~=2.23.6"]
+test = ["corio[test]~=2.23.6"]
 
 [project.urls]
 Homepage = "https://fmtr.link/haco"
@@ -94,4 +88,4 @@ Issues = "https://fmtr.link/haco/issues"
 [project.scripts]
 
 [dependency-groups]
-dev = ["corio[infra]~=2.23.5"]
+dev = ["corio[infra]~=2.23.6"]
